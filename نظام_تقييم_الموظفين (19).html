@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام تقييم الموظفين — هيئة الخدمة والإدارة العامة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:#eef2f7;direction:rtl;min-height:100vh}
+.hdr{background:linear-gradient(135deg,#1a3a5c,#2a5298);color:#fff;padding:16px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:99;box-shadow:0 4px 20px rgba(26,58,92,.3)}
+.hdr h1{font-size:16px;font-weight:800}.hdr p{font-size:11px;opacity:.75;margin-top:1px}
+.hdr-b{margin-right:auto;background:rgba(200,153,42,.25);border:1px solid rgba(200,153,42,.5);color:#e8b84b;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600}
+#app{max-width:960px;margin:0 auto;padding:32px 18px 60px}
+/* HOME */
+.hero{text-align:center;background:#fff;border-radius:16px;padding:44px 28px;margin-bottom:32px;box-shadow:0 4px 20px rgba(26,58,92,.1);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#1a3a5c,#c8992a,#7b5bb8)}
+.hero h2{font-size:24px;font-weight:900;color:#1a1a2e;margin-bottom:6px}
+.hero p{font-size:13px;color:#718096}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px}
+.hcard{background:#fff;border-radius:14px;padding:32px 24px;box-shadow:0 4px 20px rgba(26,58,92,.1);border:2px solid transparent;transition:all .25s;cursor:pointer}
+.hcard:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(26,58,92,.18)}
+.hcard.mc:hover{border-color:#2a5298}.hcard.ec:hover{border-color:#7b5bb8}
+.hcard-icon{font-size:44px;display:block;margin-bottom:12px}
+.hcard h3{font-size:19px;font-weight:900;margin-bottom:14px}
+.hcard.mc h3{color:#1a3a5c}.hcard.ec h3{color:#553a82}
+.clist{list-style:none;margin-bottom:20px}
+.clist li{font-size:12px;color:#4a5568;padding:5px 0;border-bottom:1px solid #f0f4f8;display:flex;justify-content:space-between}
+.clist li:last-child{border-bottom:none}
+.cw{font-weight:800;font-size:12px}.cw.m{color:#1a3a5c}.cw.e{color:#553a82}
+.hbtn{width:100%;padding:13px;border:none;border-radius:9px;font-family:Tajawal,sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:.2s}
+.hbtn.mb{background:linear-gradient(135deg,#1a3a5c,#2a5298);color:#fff}
+.hbtn.eb{background:linear-gradient(135deg,#553a82,#7b5bb8);color:#fff}
+.strip{background:rgba(26,58,92,.04);border:1.5px solid #d1dce8;border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.sn{font-size:26px;font-weight:900;color:#1a3a5c;display:block}.sl{font-size:11px;color:#718096;margin-top:2px}
+/* FORM */
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #d1dce8;border-radius:8px;padding:8px 16px;font-family:Tajawal,sans-serif;font-size:13px;font-weight:600;color:#4a5568;cursor:pointer;margin-bottom:18px;transition:.2s}
+.back-btn:hover{border-color:#2a5298;color:#1a3a5c}
+.card{background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:14px;box-shadow:0 4px 20px rgba(26,58,92,.1)}
+.sec{font-size:11px;font-weight:700;color:#718096;margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid #d1dce8}
+.fg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.fg2{grid-template-columns:1fr 1fr}
+.fl{display:flex;flex-direction:column;gap:4px}
+.fl label{font-size:11px;font-weight:700;color:#4a5568}
+.fl input{padding:8px 11px;border:1.5px solid #d1dce8;border-radius:7px;font-family:Tajawal,sans-serif;font-size:13px;background:#f0f4f8;direction:rtl}
+.fl input:focus{outline:none;border-color:#2a5298;background:#fff}
+.cc{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:0 4px 20px rgba(26,58,92,.1);overflow:hidden}
+.cc.mc{border-right:5px solid #1a3a5c}.cc.ec{border-right:5px solid #553a82}
+.cc-h{padding:14px 20px;display:flex;align-items:center;gap:11px}
+.cc.mc .cc-h{background:rgba(26,58,92,.03)}.cc.ec .cc-h{background:rgba(85,58,130,.04)}
+.cc-n{width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.mc .cc-n{background:#1a3a5c}.ec .cc-n{background:#553a82}
+.cc-name{flex:1;font-size:13px;font-weight:800}
+.cc-w{color:#fff;padding:4px 11px;border-radius:18px;font-size:11px;font-weight:700}
+.mc .cc-w{background:#1a3a5c}.ec .cc-w{background:#553a82}
+.cc-b{padding:14px 20px;border-top:1px solid #d1dce8}
+.lv{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:2px solid #d1dce8;border-radius:7px;cursor:pointer;transition:.2s;margin-bottom:7px}
+.lv:last-of-type{margin-bottom:0}
+.lv:hover{border-color:#2a5298;background:rgba(42,82,152,.02)}
+.lv.sel{border-color:#1e7e4a;background:rgba(30,126,74,.04)}
+.lv input[type=radio]{appearance:none;width:17px;height:17px;border:2px solid #d1dce8;border-radius:50%;flex-shrink:0;margin-top:2px;cursor:pointer;position:relative;transition:.2s}
+.lv input[type=radio]:checked{border-color:#1e7e4a;background:#1e7e4a}
+.lv input[type=radio]:checked::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:#fff;border-radius:50%}
+.lv-c{flex:1}
+.ltag{display:inline-block;padding:1px 8px;border-radius:9px;font-size:10px;font-weight:700;margin-bottom:3px}
+.tex{background:rgba(30,126,74,.12);color:#1e7e4a}
+.tgo{background:rgba(42,82,152,.12);color:#2a5298}
+.tbl{background:rgba(192,57,43,.12);color:#c0392b}
+.lv-d{font-size:11px;line-height:1.5;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{background:#f0f4f8;border:1px solid #d1dce8;padding:1px 7px;border-radius:9px;font-size:10px;color:#4a5568}
+.lv-s{background:#f0f4f8;border:1px solid #d1dce8;border-radius:7px;padding:4px 9px;font-size:10px;font-weight:700;color:#718096;white-space:nowrap;flex-shrink:0;align-self:center}
+.nl{font-size:10px;font-weight:600;color:#718096;margin:10px 0 4px;display:block}
+.nta{width:100%;padding:8px 11px;border:1.5px solid #d1dce8;border-radius:7px;font-family:Tajawal,sans-serif;font-size:11px;background:#f0f4f8;resize:vertical;min-height:52px;direction:rtl}
+.nta:focus{outline:none;border-color:#2a5298;background:#fff}
+.sp{border-radius:12px;padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;color:#fff}
+.sp.mc{background:linear-gradient(135deg,#1a3a5c,#2a5298)}.sp.ec{background:linear-gradient(135deg,#553a82,#7b5bb8)}
+.sp-c{width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.sp-n{font-size:26px;font-weight:900;line-height:1}.sp-d{font-size:10px;opacity:.7}
+.sp-g{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sp-i{background:rgba(255,255,255,.12);border-radius:7px;padding:6px 9px;display:flex;justify-content:space-between;align-items:center}
+.sp-l{font-size:9px;opacity:.85}.sp-v{font-size:12px;font-weight:800}
+.bonus{background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:12px;box-shadow:0 4px 20px rgba(26,58,92,.1);border-top:3px solid #c8992a}
+.bonus-r{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+.bonus-ar{font-size:16px;color:#c8992a;padding-bottom:8px;text-align:center}
+.bonus-res{border-radius:8px;padding:11px 14px;color:#fff}
+.bonus-res.mc{background:linear-gradient(135deg,#1a3a5c,#2a5298)}.bonus-res.ec{background:linear-gradient(135deg,#553a82,#7b5bb8)}
+.br-l{font-size:10px;opacity:.8}.br-v{font-size:18px;font-weight:900;margin:2px 0}.br-e{font-size:9px;opacity:.7}
+.bonus-in{padding:8px 11px;border:1.5px solid #d1dce8;border-radius:7px;font-family:Tajawal,sans-serif;font-size:14px;font-weight:700;background:#f0f4f8;direction:ltr;text-align:right;width:100%}
+.bonus-in:focus{outline:none;border-color:#c8992a;background:#fff}
+.sig-card{background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:12px;box-shadow:0 4px 20px rgba(26,58,92,.1);border-top:3px solid #c8992a}
+.sig-row{background:#f0f4f8;border:1px solid #d1dce8;border-radius:7px;padding:12px;margin-bottom:8px}
+.sig-row:last-child{margin-bottom:0}
+.sig-t{font-size:11px;font-weight:700;color:#4a5568;margin-bottom:8px}
+.sig-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sig-l{font-size:10px;font-weight:700;color:#718096;margin-bottom:3px;display:block}
+.sig-i{border:none;border-bottom:1.5px dashed #d1dce8;width:100%;height:28px;background:transparent;font-family:Tajawal,sans-serif;font-size:11px;direction:rtl;padding:0 3px}
+.sig-i:focus{outline:none;border-bottom-color:#2a5298}
+.actions{display:flex;gap:9px;margin-bottom:24px}
+.btn{padding:11px 20px;border:none;border-radius:7px;font-family:Tajawal,sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px}
+.btn.mc{background:linear-gradient(135deg,#1a3a5c,#2a5298);color:#fff}
+.btn.ec{background:linear-gradient(135deg,#553a82,#7b5bb8);color:#fff}
+.btn-o{background:#fff;color:#1a3a5c;border:2px solid #d1dce8}
+.btn-d{background:#fff;color:#c0392b;border:2px solid #f5c6c2}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:16px}
+.mo.open{display:flex}
+.mo-box{background:#fff;border-radius:14px;max-width:500px;width:100%;overflow:hidden}
+.mo-h{padding:18px 22px;color:#fff;display:flex;align-items:center;gap:11px}
+.mo-h.mc{background:linear-gradient(135deg,#1a3a5c,#2a5298)}.mo-h.ec{background:linear-gradient(135deg,#553a82,#7b5bb8)}
+.mo-h h2{font-size:16px;font-weight:800}.mo-h p{font-size:11px;opacity:.8}
+.mo-b{padding:18px 22px}
+.big-s{text-align:center;padding:14px;background:#f0f4f8;border-radius:10px;margin-bottom:12px}
+.big-n{font-size:48px;font-weight:900;line-height:1}
+.gchip{display:inline-block;padding:4px 14px;border-radius:18px;font-size:12px;font-weight:700;margin-top:5px}
+.gex{background:rgba(30,126,74,.12);color:#1e7e4a}.ggo{background:rgba(42,82,152,.12);color:#2a5298}.gbl{background:rgba(192,57,43,.12);color:#c0392b}
+.rr{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d1dce8}
+.rr:last-child{border-bottom:none}
+.rl{font-size:12px;color:#4a5568}.rv{font-size:12px;font-weight:700}
+.mo-f{padding:11px 22px;border-top:1px solid #d1dce8;display:flex;gap:7px;justify-content:flex-end}
+@media(max-width:640px){.cards,.fg,.sig-g,.sp-g{grid-template-columns:1fr}.fg2{grid-template-columns:1fr}.bonus-r{grid-template-columns:1fr}.bonus-ar{display:none}.sp{flex-direction:column}}
+@media print{.hdr,.actions,.back-btn,.mo{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div style="width:40px;height:40px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🏛️</div>
+  <div><h1>نظام تقييم الموظفين — المكافأة الشهرية</h1><p>هيئة الخدمة والإدارة العامة — أسس منح المكافآت والحوافز وفقاً للمادة (7)</p></div>
+  <div class="hdr-b">2026</div>
+</div>
+
+<div id="app"></div>
+
+<div class="mo" id="modal">
+  <div class="mo-box">
+    <div class="mo-h" id="mo-h"><span id="mo-icon" style="font-size:28px"></span><div><h2 id="mo-title"></h2><p id="mo-sub"></p></div></div>
+    <div class="mo-b"><div class="big-s"><div class="big-n" id="mo-n"></div><div style="font-size:11px;color:#718096">من 100</div><div class="gchip" id="mo-chip"></div></div><div id="mo-bd"></div></div>
+    <div class="mo-f"><button class="btn btn-o" onclick="closeM()">إغلاق</button><button class="btn btn-o" onclick="window.print()">🖨️ طباعة</button></div>
+  </div>
+</div>
+
+<script>
+// ── بيانات النماذج ──────────────────────────────
+var D = {
+  mid:{
+    cls:'mc', icon:'👔', title:'الإدارة الوسطى',
+    criteria:[
+      {id:'c1',name:'نسبة إنجاز الأعمال الموكلة',w:30,
+       levels:[{t:'tex',l:'ممتاز',d:'إنجاز ≥ 85% من المهام ضمن الجدول الزمني وبجودة عالية',ch:['≥ 85% إنجاز','في الوقت المحدد','جودة عالية'],sc:'27–30',v:29},
+               {t:'tgo',l:'مستوى مطلوب',d:'إنجاز 60–84% من المهام مع بعض التأخير البسيط',ch:['60–84% إنجاز','تأخير مقبول'],sc:'22–26',v:24},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'إنجاز أقل من 60% أو تأخير متكرر يؤثر على سير العمل',ch:['أقل من 60%','تأخير متكرر'],sc:'5–21',v:13}]},
+      {id:'c2',name:'كفاءة تنفيذ الأعمال الموكلة',w:30,
+       levels:[{t:'tex',l:'ممتاز',d:'إنجاز جميع المعاملات ضمن الوقت وبجودة عالية دون أخطاء جوهرية',ch:['نمطية ≤ 3 أيام','متوسطة التعقيد ≤ 5 أيام','معقدة ≤ 7 أيام','بدون أخطاء'],sc:'27–30',v:29},
+               {t:'tgo',l:'مستوى مطلوب',d:'إنجاز معظم المعاملات ضمن الوقت مع أخطاء بسيطة قابلة للتصحيح',ch:['نمطية ≤ 3 أيام','متوسطة التعقيد ≤ 5 أيام','معقدة ≤ 7 أيام','أخطاء بسيطة'],sc:'22–26',v:24},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'تجاوز مدة الإنجاز أو أخطاء جوهرية تستدعي مراجعة',ch:['تجاوز المدة','أخطاء جوهرية','يستدعي مراجعة'],sc:'5–21',v:13}]},
+      {id:'c3',name:'الالتزام بالدوام والأنظمة والقرارات',w:15,
+       levels:[{t:'tex',l:'ممتاز',d:'التزام كامل بالدوام، صفر تأخيرات، التزام تام بجميع القرارات',ch:['0 تأخيرات','0 مغادرات غير مبررة','التزام تام'],sc:'12–15',v:14},
+               {t:'tgo',l:'مستوى مطلوب',d:'التزام جيد مع تأخيرات بسيطة ضمن الحد المسموح',ch:['تأخيرات مقبولة','ضمن الحد المسموح'],sc:'7–11',v:9},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'تنبيهات موثقة أو تجاوز المغادرات أو إجازات دون أسباب',ch:['تنبيهات موثقة','تأخيرات متكررة'],sc:'1–6',v:3}]},
+      {id:'c4',name:'التعاون والتواصل مع الزملاء والموظفين',w:10,
+       levels:[{t:'tex',l:'ممتاز',d:'تواصل مستمر وفعّال، يشارك المستجدات ويتقبل الملاحظات بإيجابية',ch:['تواصل استباقي','يتقبل الملاحظات','يشارك المعرفة'],sc:'8–10',v:9},
+               {t:'tgo',l:'مستوى مطلوب',d:'تواصل جيد ويتقبل الملاحظات في معظم الأحيان',ch:['تواصل جيد','يتقبل الملاحظات غالباً'],sc:'4–7',v:5},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'تواصل محدود أو صعوبة في تقبل الملاحظات',ch:['تواصل محدود','تحفظ في المشاركة'],sc:'1–3',v:2}]},
+      {id:'c5',name:'الإشراف وتطوير أداء الفريق',w:15,
+       levels:[{t:'tex',l:'ممتاز',d:'يوجّه الفريق بفاعلية، يتابع الأداء بانتظام ويطوّر الكفاءات',ch:['متابعة دورية','توجيه استباقي','تطوير الكفاءات'],sc:'12–15',v:14},
+               {t:'tgo',l:'مستوى مطلوب',d:'يتابع أداء الفريق ويوجّههم عند الحاجة بشكل مقبول',ch:['متابعة جيدة','توجيه عند الحاجة'],sc:'8–11',v:9},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'متابعة ضعيفة للفريق وتوجيه غير منتظم',ch:['متابعة ضعيفة','توجيه غير منتظم'],sc:'1–7',v:4}]},
+    ],
+    sig:[{t:'👤 بيانات المقيَّم وتوقيعه'},{t:'👔 الرئيس الأعلى المباشر'}]
+  },
+  emp:{
+    cls:'ec', icon:'👤', title:'الموظفين',
+    criteria:[
+      {id:'c1',name:'نسبة إنجاز الأعمال الموكلة',w:35,
+       levels:[{t:'tex',l:'ممتاز',d:'إنجاز ≥ 85% من المهام بجودة عالية وضمن المواعيد المحددة',ch:['≥ 85% إنجاز','في الموعد','جودة عالية'],sc:'30–35',v:33},
+               {t:'tgo',l:'مستوى مطلوب',d:'إنجاز 60–84% من المهام بجودة مقبولة وبعض التأخير',ch:['60–84% إنجاز','تأخير مقبول'],sc:'20–29',v:24},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'إنجاز أقل من 60% أو تأخير متكرر يؤثر على سير العمل',ch:['أقل من 60%','تأخير متكرر'],sc:'5–19',v:12}]},
+      {id:'c2',name:'كفاءة تنفيذ الأعمال الموكلة',w:40,
+       levels:[{t:'tex',l:'ممتاز',d:'إنجاز جميع المعاملات ضمن الوقت المحدد وبجودة عالية دون أخطاء جوهرية',ch:['نمطية ≤ 3 أيام','متوسطة التعقيد ≤ 5 أيام','معقدة ≤ 7 أيام','بدون أخطاء'],sc:'35–40',v:38},
+               {t:'tgo',l:'مستوى مطلوب',d:'إنجاز معظم المعاملات ضمن الوقت مع أخطاء بسيطة قابلة للتصحيح',ch:['نمطية ≤ 3 أيام','متوسطة التعقيد ≤ 5 أيام','معقدة ≤ 7 أيام','أخطاء بسيطة'],sc:'30–34',v:32},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'تجاوز مدة الإنجاز أو أخطاء جوهرية تستدعي مراجعة',ch:['تجاوز المدة','أخطاء جوهرية','يستدعي مراجعة'],sc:'5–29',v:17}]},
+      {id:'c3',name:'الالتزام بالدوام والأنظمة والقرارات',w:15,
+       levels:[{t:'tex',l:'ممتاز',d:'التزام كامل بالدوام، صفر تأخيرات، التزام تام بجميع القرارات',ch:['0 تأخيرات','0 مغادرات غير مبررة','التزام تام'],sc:'12–15',v:14},
+               {t:'tgo',l:'مستوى مطلوب',d:'التزام جيد مع تأخيرات بسيطة ضمن الحد المسموح',ch:['تأخيرات مقبولة','ضمن الحد المسموح'],sc:'7–11',v:9},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'تنبيهات موثقة أو تجاوز المغادرات أو إجازات دون أسباب',ch:['تنبيهات موثقة','تأخيرات متكررة'],sc:'1–6',v:3}]},
+      {id:'c4',name:'التعاون والتواصل مع الزملاء',w:10,
+       levels:[{t:'tex',l:'ممتاز',d:'تواصل فعّال ومستمر، يشارك المستجدات ويتقبل الملاحظات بروح إيجابية',ch:['تواصل فعّال','يتقبل الملاحظات','يشارك المعرفة'],sc:'8–10',v:9},
+               {t:'tgo',l:'مستوى مطلوب',d:'تواصل جيد ويتقبل الملاحظات في معظم الأحيان',ch:['تواصل جيد','يتقبل الملاحظات غالباً'],sc:'4–7',v:5},
+               {t:'tbl',l:'دون المستوى المطلوب',d:'تواصل محدود أو صعوبة في تقبل الملاحظات',ch:['تواصل محدود','تحفظ في المشاركة'],sc:'1–3',v:2}]},
+    ],
+    sig:[{t:'👤 بيانات الموظف المقيَّم وتوقيعه'},{t:'📋 رئيس القسم (المقيِّم المباشر)'},{t:'👔 المدير (الرئيس الأعلى)'}]
+  }
+};
+
+// ── الحالة ──────────────────────────────────────
+var ST = { page:'home', type:null, sc:{} };
+
+// ── رسم الصفحات ─────────────────────────────────
+function render() {
+  var app = document.getElementById('app');
+  if (ST.page === 'home') {
+    app.innerHTML = renderHome();
+  } else {
+    app.innerHTML = renderForm(ST.type);
+  }
+}
+
+function renderHome() {
+  return '<div class="hero"><span style="font-size:50px;display:block;margin-bottom:12px">🏛️</span><h2>نظام تقييم الموظفين — المكافأة الشهرية</h2><p>اختر النموذج المناسب للبدء</p></div>' +
+  '<div class="cards">' +
+  '<div class="hcard mc" onclick="openForm(\'mid\')">' +
+    '<span class="hcard-icon">👔</span><h3>نموذج الإدارة الوسطى</h3>' +
+    '<ul class="clist"><li>نسبة إنجاز الأعمال<span class="cw m">30%</span></li><li>كفاءة تنفيذ الأعمال<span class="cw m">30%</span></li><li>الالتزام بالدوام والأنظمة<span class="cw m">15%</span></li><li>التعاون والتواصل<span class="cw m">10%</span></li><li>الإشراف وتطوير الفريق<span class="cw m">15%</span></li></ul>' +
+    '<button class="hbtn mb" onclick="event.stopPropagation();openForm(\'mid\')">نموذج الإدارة الوسطى ←</button>' +
+  '</div>' +
+  '<div class="hcard ec" onclick="openForm(\'emp\')">' +
+    '<span class="hcard-icon">👤</span><h3>نموذج الموظفين</h3>' +
+    '<ul class="clist"><li>نسبة إنجاز الأعمال<span class="cw e">35%</span></li><li>كفاءة تنفيذ الأعمال<span class="cw e">40%</span></li><li>الالتزام بالدوام والأنظمة<span class="cw e">15%</span></li><li>التعاون والتواصل<span class="cw e">10%</span></li></ul>' +
+    '<button class="hbtn eb" onclick="event.stopPropagation();openForm(\'emp\')">نموذج الموظفين ←</button>' +
+  '</div></div>' +
+  '<div class="strip"><div><span class="sn">3</span><span class="sl">مستويات: ممتاز، مستوى مطلوب، دون المستوى المطلوب</span></div><div><span class="sn">100</span><span class="sl">درجة كاملة مع حساب فوري للمكافأة</span></div><div><span class="sn">م.7</span><span class="sl">وفق أسس منح المكافآت والحوافز</span></div></div>';
+}
+
+function renderForm(t) {
+  var f = D[t], c = f.cls, h = '';
+  h += '<button class="back-btn" onclick="goHome()">← العودة للصفحة الرئيسية</button>';
+  // بيانات
+  var is2 = t==='emp';
+  h += '<div class="card"><div class="sec">📋 بيانات المقيَّم</div><div class="fg'+(is2?' fg2':'')+'">'+
+    '<div class="fl"><label>اسم الموظف</label><input type="text" id="fn" placeholder="الاسم الكامل"></div>'+
+    '<div class="fl"><label>المسمى الوظيفي</label><input type="text" id="ft" placeholder="'+(is2?'موظف / أخصائي...':'رئيس قسم / مدير وحدة')+'"></div>'+
+    '<div class="fl"><label>الدائرة / الوحدة</label><input type="text" id="fd" placeholder="اسم الدائرة"></div>'+
+    '<div class="fl"><label>شهر التقييم</label><input type="month" id="fm"></div>'+
+    (is2?'':'<div class="fl"><label>الوحدة التابعة</label><input type="text" id="fu" placeholder="الوحدة الإدارية"></div>')+
+    '</div></div>';
+  // معايير
+  f.criteria.forEach(function(cr,ci){
+    h += '<div class="cc '+c+'"><div class="cc-h"><div class="cc-n">'+(ci+1)+'</div><div class="cc-name">'+cr.name+'</div><div class="cc-w">'+cr.w+'%</div></div><div class="cc-b">';
+    cr.levels.forEach(function(lv){
+      var sel = ST.sc[cr.id]===lv.v;
+      h += '<label class="lv'+(sel?' sel':'')+'" onclick="pick(\''+cr.id+'\','+lv.v+',this)">'+
+        '<input type="radio" name="'+t+cr.id+'"'+(sel?' checked':'')+' value="'+lv.v+'">'+
+        '<div class="lv-c"><span class="ltag '+lv.t+'">'+lv.l+'</span><div class="lv-d">'+lv.d+'</div>'+
+        '<div class="chips">'+lv.ch.map(function(x){return '<span class="chip">'+x+'</span>';}).join('')+'</div></div>'+
+        '<div class="lv-s">'+lv.sc+'</div></label>';
+    });
+    h += '<span class="nl">ملاحظات</span><textarea class="nta" placeholder="ملاحظات اختيارية..."></textarea>';
+    h += '</div></div>';
+  });
+  // توقيعات
+  h += '<div class="sig-card"><div class="sec">✍️ التوقيعات والاعتماد</div>';
+  f.sig.forEach(function(s){
+    h += '<div class="sig-row"><div class="sig-t">'+s.t+'</div><div class="sig-g">'+
+      '<div><span class="sig-l">الاسم</span><input class="sig-i" type="text" placeholder="................"></div>'+
+      '<div><span class="sig-l">المسمى الوظيفي</span><input class="sig-i" type="text" placeholder="................"></div>'+
+      '<div><span class="sig-l">التوقيع والتاريخ</span><input class="sig-i" type="text" placeholder="................"></div>'+
+      '</div></div>';
+  });
+  h += '</div>';
+  // لوحة النتيجة
+  h += '<div class="sp '+c+'"><div class="sp-c"><div class="sp-n" id="spt">—</div><div class="sp-d">/ 100</div></div><div class="sp-g">';
+  f.criteria.forEach(function(cr,i){ h += '<div class="sp-i"><span class="sp-l">'+cr.name.split(' ').slice(0,2).join(' ')+'('+cr.w+'%)</span><span class="sp-v" id="sv'+(i+1)+'">—</span></div>'; });
+  h += '<div class="sp-i" style="background:rgba(255,255,255,.2)"><span class="sp-l" style="font-weight:800">التقدير</span><span class="sp-v" id="spg">—</span></div>';
+  h += '</div></div>';
+  // مكافأة
+  h += '<div class="bonus"><div class="sec">💰 احتساب قيمة المكافأة</div><div class="bonus-r">'+
+    '<div class="fl"><label>قيمة المكافأة المتغيرة (دينار)</label><input class="bonus-in" type="number" id="bb" placeholder="0.00" min="0" step="0.01" oninput="calcB()"></div>'+
+    '<div class="bonus-ar">× النسبة</div>'+
+    '<div class="bonus-res '+c+'"><div class="br-l">قيمة المكافأة المستحقة</div><div class="br-v" id="bv">— دينار</div><div class="br-e" id="be">أدخل قيمة المكافأة أولاً</div></div>'+
+    '</div></div>';
+  // أزرار
+  h += '<div class="actions">'+
+    '<button class="btn '+c+'" onclick="submit()">📊 عرض النتيجة</button>'+
+    '<button class="btn btn-o" onclick="window.print()">🖨️ طباعة</button>'+
+    '<button class="btn btn-d" onclick="resetF()">🔄 إعادة تعيين</button>'+
+    '</div>';
+  return h;
+}
+
+// ── وظائف التنقل ────────────────────────────────
+function openForm(t) {
+  ST.page = 'form';
+  ST.type = t;
+  ST.sc = {};
+  D[t].criteria.forEach(function(cr){ ST.sc[cr.id] = null; });
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome() {
+  ST.page = 'home';
+  ST.type = null;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── وظائف النموذج ───────────────────────────────
+function pick(id, val, lbl) {
+  ST.sc[id] = val;
+  lbl.closest('.cc-b').querySelectorAll('.lv').forEach(function(l){ l.classList.remove('sel'); });
+  lbl.classList.add('sel');
+  updateSP(); calcB();
+}
+
+function updateSP() {
+  var f = D[ST.type], tot = 0, n = 0;
+  f.criteria.forEach(function(cr,i){
+    var v = ST.sc[cr.id];
+    var el = document.getElementById('sv'+(i+1));
+    if(el) el.textContent = v!==null ? v : '—';
+    if(v!==null){ tot+=v; n++; }
+  });
+  var te = document.getElementById('spt'), ge = document.getElementById('spg');
+  if(!te) return;
+  te.textContent = n>0 ? tot : '—';
+  ge.textContent = n===f.criteria.length ? grade(tot).l : '—';
+}
+
+function grade(s) {
+  if(s>=85) return {l:'ممتاز',c:'gex',col:'#1e7e4a'};
+  if(s>=60) return {l:'مستوى مطلوب',c:'ggo',col:'#2a5298'};
+  return {l:'دون المستوى المطلوب',c:'gbl',col:'#c0392b'};
+}
+
+function calcB() {
+  var b = parseFloat((document.getElementById('bb')||{}).value)||0;
+  var f = D[ST.type], tot=0, all=true;
+  f.criteria.forEach(function(cr){ if(ST.sc[cr.id]!==null) tot+=ST.sc[cr.id]; else all=false; });
+  var ve=document.getElementById('bv'), ee=document.getElementById('be');
+  if(!ve) return;
+  if(b<=0){ ve.textContent='— دينار'; ee.textContent='أدخل قيمة المكافأة أولاً'; return; }
+  if(!all){ ve.textContent='— دينار'; ee.textContent='أكمل تقييم جميع المعايير'; return; }
+  var r=(b*tot/100).toFixed(2);
+  ve.textContent=r+' دينار';
+  ee.textContent=b.toFixed(2)+' × '+tot+'% = '+r+' دينار';
+}
+
+function submit() {
+  var f = D[ST.type];
+  if(f.criteria.some(function(cr){ return ST.sc[cr.id]===null; })){ alert('⚠️ يرجى تحديد مستوى لجميع المعايير'); return; }
+  var tot=0; f.criteria.forEach(function(cr){ tot+=ST.sc[cr.id]; });
+  var g=grade(tot), name=(document.getElementById('fn')||{}).value||'غير محدد', month=(document.getElementById('fm')||{}).value||'';
+  document.getElementById('mo-h').className='mo-h '+f.cls;
+  document.getElementById('mo-icon').textContent=f.icon;
+  document.getElementById('mo-title').textContent='نتيجة تقييم '+f.title;
+  document.getElementById('mo-sub').textContent=name+(month?' — '+month:'');
+  document.getElementById('mo-n').textContent=tot;
+  document.getElementById('mo-n').style.color=g.col;
+  var chip=document.getElementById('mo-chip'); chip.textContent=g.l; chip.className='gchip '+g.c;
+  var bd='';
+  f.criteria.forEach(function(cr,i){ bd+='<div class="rr"><span class="rl">'+(i+1)+'. '+cr.name+' ('+cr.w+'%)</span><span class="rv">'+ST.sc[cr.id]+' / '+cr.w+'</span></div>'; });
+  document.getElementById('mo-bd').innerHTML=bd;
+  document.getElementById('modal').classList.add('open');
+}
+
+function resetF() {
+  if(!confirm('إعادة تعيين؟')) return;
+  D[ST.type].criteria.forEach(function(cr){ ST.sc[cr.id]=null; });
+  render();
+}
+
+function closeM(){ document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this) closeM(); });
+
+// ── بدء ─────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
